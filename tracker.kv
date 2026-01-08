@@ -1,0 +1,104 @@
+#:import MDApp kivymd.app.MDApp
+#:import MDRectangleFlatButton kivymd.uix.button.MDRectangleFlatButton
+#:import MDTextField kivymd.uix.textfield.MDTextField
+#:import MDDatePicker kivymd.uix.picker.MDDatePicker
+#:import Snackbar kivymd.uix.snackbar.Snackbar
+#:import expense_db expense_db
+
+<ExpenseCard@MDCard>:
+    padding: 12
+    spacing: 8
+    size_hint_y: None
+    height: 80
+    elevation: 3
+    expense_id: 0
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDLabel:
+            id: lbl
+            bold: True
+        MDLabel:
+            id: sub
+            theme_text_color: 'Secondary'
+    MDRaisedButton:
+        text: 'Delete'
+        on_release: app.delete_expense(root.expense_id)
+
+<HomeScreen>:
+    name: 'home'
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 20
+        MDLabel:
+            text: 'September 2025'
+            halign: 'center'
+            font_style: 'H4'
+        MDLabel:
+            id: total
+            text: '$0.00'
+            halign: 'center'
+            font_style: 'H3'
+        MDLabel:
+            text: 'Total expenses this month'
+            halign: 'center'
+            theme_text_color: 'Secondary'
+        Widget:
+        MDRectangleFlatButton:
+            text: '+  Add Expense'
+            pos_hint: {'center_x':.5}
+            on_release: app.root.current = 'add'
+        Widget:
+        MDLabel:
+            text: 'Recent Expenses'
+            bold: True
+        RecycleView:
+            id: rv
+            viewclass: 'ExpenseCard'
+            RecycleBoxLayout:
+                default_size: None, 80
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+
+<AddScreen>:
+    name: 'add'
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 15
+        MDLabel:
+            text: 'Add Expense'
+            halign: 'center'
+            font_style: 'H4'
+        MDTextField:
+            id: amount
+            hint_text: 'Amount'
+            input_filter: 'float'
+            mode: 'rectangle'
+        MDTextField:
+            id: category
+            hint_text: 'Category'
+            mode: 'rectangle'
+            on_focus: if self.focus: app.open_category_menu(self)
+        MDTextField:
+            id: desc
+            hint_text: 'Description'
+            text: 'Coffee at Starbucks'
+            mode: 'rectangle'
+        MDTextField:
+            id: date
+            hint_text: 'Date'
+            text: app.today()
+            mode: 'rectangle'
+            on_focus: if self.focus: app.open_date_picker(self)
+        Widget:
+        MDBoxLayout:
+            spacing: 20
+            MDRectangleFlatButton:
+                text: 'Cancel'
+                on_release: app.root.current = 'home'
+            MDRaisedButton:
+                text: 'Add Expense'
+                on_release: app.save_expense()

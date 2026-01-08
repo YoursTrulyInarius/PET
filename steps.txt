@@ -1,0 +1,6 @@
+python -m venv venv
+
+pip install --upgrade pip wheel setuptools
+pip install "kivy[base]" kivy_examples
+pip install kivy_deps.sdl2 kivy_deps.glew
+pip install kivy_deps.gstreamer kivy_deps.angle
